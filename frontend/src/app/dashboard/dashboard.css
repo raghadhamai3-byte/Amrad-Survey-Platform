@@ -1,0 +1,305 @@
+.dashboard {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ===== Hero Banner ===== */
+.hero-banner {
+  background: linear-gradient(135deg, #4338ca 0%, #14b8a6 100%);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 400px;
+  height: 400px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+}
+
+.hero-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -10%;
+  width: 300px;
+  height: 300px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 50%;
+}
+
+.hero-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text h1 {
+  color: #fff;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.hero-text p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  margin: 0;
+}
+
+.hero-btn {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: #fff !important;
+  backdrop-filter: blur(10px);
+  padding: 0.75rem 1.5rem !important;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.hero-btn:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+  border-color: rgba(255, 255, 255, 0.5) !important;
+}
+
+/* ===== Stat Cards ===== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.stat-card :host ::ng-deep .p-card-content {
+  padding: 0;
+}
+
+.stat-body {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.stat-icon i {
+  font-size: 1.35rem;
+  color: #4338ca;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.stat-trend {
+  font-size: 0.7rem;
+  font-weight: 600;
+  margin-top: 0.1rem;
+}
+
+.trend-up {
+  color: #14b8a6;
+}
+
+.trend-neutral {
+  color: #f59e0b;
+}
+
+/* ===== Section Header ===== */
+.section-header h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0;
+}
+
+/* ===== Recently Viewed ===== */
+.recent-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.recent-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.recent-card:hover {
+  border-color: #4338ca;
+  box-shadow: 0 4px 12px rgba(67, 56, 202, 0.1);
+  transform: translateY(-1px);
+}
+
+.recent-body {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.recent-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(67, 56, 202, 0.08);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.recent-icon i {
+  font-size: 1.1rem;
+  color: #4338ca;
+}
+
+.recent-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.recent-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.recent-meta {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.recent-btn {
+  color: #4338ca !important;
+  flex-shrink: 0;
+}
+
+/* ===== Table ===== */
+.table-card :host ::ng-deep .p-card-content {
+  padding: 0;
+}
+
+.surveys-table :host ::ng-deep .p-datatable-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.surveys-table :host ::ng-deep .p-datatable-thead > tr > th {
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.surveys-table :host ::ng-deep .p-datatable-tbody > tr > td {
+  padding: 0.9rem 1.25rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  font-size: 0.85rem;
+}
+
+.surveys-table :host ::ng-deep .p-datatable-tbody > tr:last-child > td {
+  border-bottom: none;
+}
+
+.surveys-table :host ::ng-deep .p-datatable-tbody > tr:hover {
+  background: #f8fafc;
+}
+
+.td-id {
+  font-weight: 700;
+  color: #4338ca !important;
+}
+
+.td-name {
+  font-weight: 600;
+  color: #1e293b !important;
+}
+
+.td-date {
+  direction: ltr;
+  text-align: right;
+  color: #64748b !important;
+}
+
+.td-responses {
+  font-weight: 600;
+  direction: ltr;
+}
+
+.copy-btn {
+  color: #4338ca !important;
+  border-color: #4338ca !important;
+  width: 32px;
+  height: 32px;
+}
+
+.copy-btn:hover {
+  background: rgba(67, 56, 202, 0.08) !important;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .recent-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-content {
+    flex-direction: column;
+    gap: 1.25rem;
+    text-align: center;
+  }
+}
+
+@media (max-width: 640px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}

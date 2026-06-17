@@ -1,0 +1,74 @@
+.create-survey {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.page-header h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 0.35rem;
+}
+
+.page-header p {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0;
+}
+
+.settings-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.field-input {
+  width: 100%;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.publish-btn {
+  background: #4338ca !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 0.65rem 2rem !important;
+  border-radius: 8px !important;
+  transition: all 0.2s ease;
+}
+
+.publish-btn:hover:not(:disabled) {
+  background: #3730a3 !important;
+  box-shadow: 0 4px 12px rgba(67, 56, 202, 0.3);
+}
+
+.publish-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (max-width: 640px) {
+  .actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}

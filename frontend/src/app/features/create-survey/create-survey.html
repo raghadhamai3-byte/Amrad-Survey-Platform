@@ -1,0 +1,48 @@
+<p-toast />
+
+<div class="create-survey">
+  <div class="page-header">
+    <h1>إنشاء استبيان جديد</h1>
+    <p>أدخل عنوان ووصف الاستبيان ثم انشر</p>
+  </div>
+
+  <p-card class="settings-card">
+    <div class="settings-body">
+      <div class="field">
+        <label for="title">عنوان الاستبيان</label>
+        <input
+          id="title"
+          type="text"
+          pInputText
+          [(ngModel)]="title"
+          placeholder="أدخل عنوان الاستبيان"
+          class="field-input"
+        />
+      </div>
+      <div class="field">
+        <label for="description">وصف مختصر</label>
+        <textarea
+          id="description"
+          pTextarea
+          [(ngModel)]="description"
+          placeholder="وصف مختصر يوضح الغرض من الاستبيان"
+          rows="4"
+          class="field-input"
+        ></textarea>
+      </div>
+    </div>
+  </p-card>
+
+  <div class="actions">
+    <button
+      pButton
+      type="button"
+      label="حفظ ونشر"
+      icon="pi pi-send"
+      [loading]="loading"
+      [disabled]="!title.trim()"
+      class="publish-btn"
+      (click)="save()"
+    ></button>
+  </div>
+</div>

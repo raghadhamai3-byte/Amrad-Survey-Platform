@@ -1,0 +1,105 @@
+<div class="dashboard">
+  <!-- Hero Banner -->
+  <div class="hero-banner">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>مرحباً بك في منصة أمراد</h1>
+        <p>قم بإنشاء وإدارة الاستبيانات بكل سهولة واحترافية</p>
+      </div>
+      <button
+        pButton
+        label="إنشاء استبيان جديد"
+        icon="pi pi-plus"
+        class="hero-btn"
+        routerLink="/create"
+      ></button>
+    </div>
+  </div>
+
+  <!-- Stat Cards -->
+  <div class="stats-grid">
+    @for (stat of stats; track stat.label) {
+      <p-card class="stat-card">
+        <div class="stat-body">
+          <div class="stat-icon" [style.background]="stat.iconBg">
+            <i [class]="stat.icon"></i>
+          </div>
+          <div class="stat-info">
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+            <span
+              class="stat-trend"
+              [class.trend-up]="stat.trendUp"
+              [class.trend-neutral]="!stat.trendUp"
+            >
+              {{ stat.trend }}
+            </span>
+          </div>
+        </div>
+      </p-card>
+    }
+  </div>
+
+  <!-- Recently Viewed -->
+  <div class="section-header">
+    <h2>استبيانات تم فتحها مؤخراً</h2>
+  </div>
+  <div class="recent-grid">
+    @for (survey of recentSurveys; track survey.id) {
+      <div class="recent-card">
+        <div class="recent-body">
+          <div class="recent-icon">
+            <i class="pi pi-file"></i>
+          </div>
+          <div class="recent-info">
+            <span class="recent-name">{{ survey.name }}</span>
+            <span class="recent-meta">{{ survey.responses }} رد</span>
+          </div>
+        </div>
+        <button
+          pButton
+          type="button"
+          icon="pi pi-arrow-left"
+          class="p-button-text p-button-rounded recent-btn"
+          routerLink="/surveys/{{ survey.id }}/edit"
+        ></button>
+      </div>
+    }
+  </div>
+
+  <!-- Surveys Table -->
+  <div class="section-header">
+    <h2>آخر الاستبيانات</h2>
+  </div>
+  <p-card class="table-card">
+    <p-table
+      [value]="surveys"
+      styleClass="p-datatable-striped surveys-table"
+      [tableStyle]="{ 'min-width': '50rem' }"
+    >
+      <ng-template pTemplate="header">
+        <tr>
+          <th>#</th>
+          <th>عنوان الاستبيان</th>
+          <th>تاريخ الإنشاء</th>
+          <th>الوصف</th>
+          <th>الحالة</th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-survey>
+        <tr>
+          <td class="td-id">{{ survey.id }}</td>
+          <td class="td-name">{{ survey.title }}</td>
+          <td dir="ltr" class="td-date">{{ survey.created_at | date:'yyyy-MM-dd' }}</td>
+          <td class="td-description">{{ survey.description }}</td>
+          <td>
+            <p-tag
+              [value]="getStatusLabel(survey.status)"
+              [severity]="getStatusSeverity(survey.status)"
+            />
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </p-card>
+</div>

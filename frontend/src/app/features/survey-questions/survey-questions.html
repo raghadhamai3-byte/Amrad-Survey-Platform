@@ -1,0 +1,93 @@
+<p-toast />
+
+<div class="survey-questions">
+  <div class="page-header">
+    <h1>أسئلة الاستبيان</h1>
+    <p>أضف أسئلة الاستبيان واختر نوع كل سؤال</p>
+  </div>
+
+  <div formArrayName="questions">
+    @for (group of questions.controls; track group; let i = $index) {
+      <p-card class="question-card">
+        <div [formGroup]="$any(group)">
+          <div class="question-card-header">
+            <span class="question-number">س{{ i + 1 }}</span>
+            <button
+              pButton
+              type="button"
+              icon="pi pi-trash"
+              class="p-button-rounded p-button-text p-button-danger"
+              (click)="removeQuestion(i)"
+            ></button>
+          </div>
+          <div class="question-body">
+            <div class="field">
+              <label [for]="'text-' + i">نص السؤال</label>
+              <input
+                [id]="'text-' + i"
+                type="text"
+                pInputText
+                formControlName="question_text"
+                placeholder="اكتب سؤالك هنا"
+                class="field-input"
+              />
+            </div>
+            <div class="question-row">
+              <div class="field type-field">
+                <label>نوع السؤال</label>
+                <p-select
+                  [options]="questionTypes"
+                  formControlName="question_type"
+                  optionLabel="label"
+                  optionValue="value"
+                  placeholder="اختر النوع"
+                />
+              </div>
+              <div class="field checkbox-field">
+                <p-checkbox
+                  formControlName="is_required"
+                  [binary]="true"
+                  [inputId]="'required-' + i"
+                />
+                <label [for]="'required-' + i">إجباري</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </p-card>
+    }
+  </div>
+
+  @if (questions.length === 0) {
+    <div class="empty-state">
+      <i class="pi pi-question-circle"></i>
+      <p>لم تقم بإضافة أي أسئلة بعد</p>
+      <span>اضغط على الزر أدناه لإضافة أول سؤال</span>
+    </div>
+  }
+
+  <div class="add-btn-wrapper">
+    <button
+      pButton
+      type="button"
+      label="إضافة سؤال جديد"
+      icon="pi pi-plus"
+      class="add-btn"
+      (click)="addQuestion()"
+    ></button>
+  </div>
+
+  @if (questions.length > 0) {
+    <div class="actions">
+      <button
+        pButton
+        type="button"
+        label="حفظ جميع الأسئلة"
+        icon="pi pi-save"
+        [loading]="loading"
+        class="save-btn"
+        (click)="save()"
+      ></button>
+    </div>
+  }
+</div>

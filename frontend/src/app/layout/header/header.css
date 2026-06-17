@@ -1,0 +1,17 @@
+.header-search {
+  width: 320px;
+}
+
+.header-search input {
+  width: 100%;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.p-relative {
+  position: relative;
+}
